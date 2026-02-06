@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }.card {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #e63946;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 8px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.yes {
+  background: #e63946;
+  color: white;
+}
+
+.no {
+  background: #adb5bd;
+  color: white;
+}
+
+.heart {
+  font-size: 40px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+  </style>
+</head>
+<body>  <div class="card" id="card">
+    <h1>Hey You 💕</h1>
+    <p id="question">Do you believe in small surprises?</p>
+    <div id="buttons">
+      <button class="yes" onclick="nextQuestion(true)">Yes</button>
+      <button class="no" onclick="nextQuestion(false)">No</button>
+    </div>
+  </div>  <script>
+    const questions = [
+      "Do you like late night talks? 🌙",
+      "Do you smile when you think of me? 😊",
+      "Do you believe some people feel like home? 🏡",
+      "Would you make my heart very happy? ❤️"
+    ];
+
+    let index = 0;
+
+    function nextQuestion(answer) {
+      if (!answer) {
+        document.getElementById("question").innerText = "Aww, think again… I'm kinda special 😌";
+        return;
+      }
+
+      if (index < questions.length) {
+        document.getElementById("question").innerText = questions[index];
+        index++;
+      } else {
+        showFinal();
+      }
+    }
+
+    function showFinal() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="heart">💖</div>
+        <h1>Will You Be My Valentine?</h1>
+        <p>You already said yes so many times…
+        one more won’t hurt 😉</p>
+        <button class="yes" onclick="accepted()">YES 💘</button>
+      `;
+    }
+
+    function accepted() {
+      document.getElementById("card").innerHTML = `
+        <div class="heart">💞</div>
+        <h1>YAYYYY!!!</h1>
+        <p>You just made my Valentine perfect 💌<br/>Can’t wait to make memories with you.</p>
+      `;
+    }
+  </script></body>
+</html>
